@@ -3,197 +3,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="keywords" content="talmeedo, talmido, disciple, apostle, men, malankara, orthodox, indian, christian, faith, conference, fellowship, staten island" />
+  <meta name="keywords" content="talmeedo, talmido, disciple, apostle, men, malankara, orthodox, indian, christian, faith, conference, fellowship" />
   <meta name="description" content="Official Website for Talmeedo Men's Ministry of the Northeast American Diocese" />
-  <title>Talmeedo Men's Ministry | Northeast American Diocese</title>
+  <title>Talmeedo Men's Ministry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/norwester" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sanctuary: {
+              950: '#050b14',
+              900: '#0a1526',
+              800: '#102038',
+              700: '#182e4f',
+            },
+            gold: {
+              300: '#ebd297',
+              400: '#d8b76d',
+              500: '#c59d45',
+              600: '#a37e2e',
+            }
+          },
+          fontFamily: {
+            norwester: ['Norwester', 'sans-serif'],
+            cinzel: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    .font-norwester {
-      font-family: Norwester, sans-serif;
-    }
     html {
-      scroll-padding-top: 80px;
+      scroll-padding-top: 112px;
     }
-    .bg-ministry-texture {
-      background-color: #090d16;
+    /* Deep Sanctuary Navy with Subtle Orthodox Cross & Candlelight Glow */
+    .bg-sanctuary-texture {
+      background-color: #050b14;
       background-image: 
-        radial-gradient(circle at 50% 0, rgba(245, 158, 11, 0.15) 0, transparent 60%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(ellipse at 50% 0%, rgba(197, 157, 69, 0.16) 0%, transparent 58%),
+        radial-gradient(circle at 15% 35%, rgba(197, 157, 69, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 35%, rgba(197, 157, 69, 0.06) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29 22h2v6h6v2h-6v8h-2v-8h-6v-2h6v-6z' fill='%23c59d45' fill-opacity='0.035'/%3E%3C/svg%3E");
     }
-    .glow-amber {
-      box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.4);
+    /* Liturgical Gold Metallic Text Effect */
+    .text-gold-metallic {
+      background: linear-gradient(180deg, #f3e1b6 0%, #d8b76d 50%, #a88232 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glow-gold {
+      box-shadow: 0 0 30px -5px rgba(197, 157, 69, 0.35);
+    }
+    /* Double-line Sacred Frame */
+    .sacred-frame {
+      box-shadow: inset 0 0 0 1px rgba(197, 157, 69, 0.25), 0 20px 50px -15px rgba(0, 0, 0, 0.85);
     }
   </style>
 </head>
 
-<body id="home" class="flex flex-col bg-ministry-texture border-amber-500 border-t-8 font-sans md:pt-20 min-h-screen pt-16 text-white">
+<body id="home" class="flex flex-col bg-sanctuary-texture font-sans md:pt-28 min-h-screen pt-24 text-slate-100 selection:bg-gold-500 selection:text-sanctuary-950">
 
-  <!-- TOP NAVIGATION BAR -->
-  <div class="shadow-2xl bg-slate-950 border-amber-500/50 border-b-2 left-0 fixed px-4 py-2.5 right-0 top-0 z-50">
-    <div class="flex items-center bg-slate-950 justify-between gap-2 flex-row max-w-7xl mx-auto relative z-20">
-      <div class="flex items-center gap-3">
-        <button id="menu-toggle" type="button" aria-label="Toggle Navigation Menu" class="border text-amber-400 border-amber-500/30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500 hover:border-amber-500 hover:text-amber-300 p-1.5 rounded-lg transition">
-          <svg id="icon-hamburger" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-          </svg>
-          <svg id="icon-close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-          </svg>
-        </button>
-
-        <span class="uppercase font-black tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30 items-center gap-1.5 inline-flex px-2.5 py-0.5 rounded text-xs">
-          <span class="animate-pulse">●</span> NEXT UP
-        </span>
-        <span class="font-norwester hidden sm:inline text-gray-300 text-sm tracking-wide">FEB 6, 2027 • STATEN ISLAND, NY</span>
-      </div>
-
-      <a href="#events" class="uppercase font-black tracking-widest transition bg-slate-900 border border-slate-700 hover:bg-slate-800 text-amber-400 inline-flex items-center md:text-sm px-4 py-1.5 rounded-lg shadow-lg text-xs">
-        UPCOMING EVENTS
-      </a>
+  <!-- FIXED TOP HEADER STACK: MOTTO BAR ON TOP OF NAVBAR -->
+  <div class="fixed top-0 left-0 right-0 z-50 shadow-2xl">
+    <!-- TOP MOTTO BAR (ABOVE NAVBAR) -->
+    <div class="bg-sanctuary-900 border-t-4 border-gold-500 border-b border-gold-500/50 py-1.5 px-4 flex items-center justify-center gap-2.5 sm:gap-4 text-center">
+      <svg class="w-4 h-4 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11 2h2v6h6v2h-6v12h-2V10H5V8h6V2zm1-1a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-8 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm16 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-8 12a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+      </svg>
+      <p class="font-cinzel font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[10px] sm:text-xs text-slate-100">
+        TRANSFORMING MEN INTO DISCIPLES OF CHRIST
+      </p>
+      <svg class="w-4 h-4 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11 2h2v6h6v2h-6v12h-2V10H5V8h6V2zm1-1a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-8 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm16 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-8 12a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+      </svg>
     </div>
 
-    <!-- SLIDE-DOWN NAVIGATION MENU -->
-    <nav id="nav-menu" class="w-full bg-slate-950 -translate-y-full absolute border-amber-500/50 border-b-2 duration-300 ease-in-out left-0 opacity-0 pointer-events-none shadow-2xl top-full transform transition-all z-10">
-      <ul class="flex flex-col bg-slate-950 divide-slate-800 divide-y font-norwester max-w-7xl mx-auto text-center">
-        <li><a class="uppercase font-black tracking-widest hover:bg-amber-500 hover:text-slate-950 block nav-link py-4 text-base text-gray-200 transition" href="#home">Home</a></li>
-        <li><a class="uppercase font-black tracking-widest hover:bg-amber-500 hover:text-slate-950 block nav-link py-4 text-base text-gray-200 transition" href="#events">Upcoming Events</a></li>
-        <li><a class="uppercase font-black tracking-widest hover:bg-amber-500 hover:text-slate-950 block nav-link py-4 text-base text-gray-200 transition" href="#about">About &amp; Mission</a></li>
-        <li><a class="uppercase font-black tracking-widest hover:bg-amber-500 hover:text-slate-950 block nav-link py-4 text-base text-gray-200 transition" href="#media">Community Media</a></li>
-        <li><a class="uppercase font-black tracking-widest hover:bg-amber-500 hover:text-slate-950 block nav-link py-4 text-base text-gray-200 transition" href="#contacts">Contact Us</a></li>
-      </ul>
-    </nav>
+    <!-- TOP NAVIGATION BAR -->
+    <div class="bg-sanctuary-950/95 backdrop-blur-md border-gold-500/40 border-b px-4 py-2.5 relative">
+      <div class="flex items-center justify-between gap-2 flex-row max-w-7xl mx-auto relative z-20">
+        <div class="flex items-center gap-3">
+          <button id="menu-toggle" type="button" aria-label="Toggle Navigation Menu" class="border text-gold-400 border-gold-500/40 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-500 hover:border-gold-400 hover:bg-sanctuary-900 p-1.5 rounded-lg transition">
+            <svg id="icon-hamburger" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+            </svg>
+            <svg id="icon-close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+            </svg>
+          </button>
+
+          <span class="uppercase font-cinzel font-bold tracking-widest bg-gold-500/15 text-gold-300 border border-gold-500/40 items-center gap-1.5 inline-flex px-2.5 py-1 rounded text-[11px]">
+            <span class="text-gold-400">☦</span> SAVE THE DATE
+          </span>
+          <span class="font-norwester hidden md:inline text-slate-300 text-sm tracking-wider">FEB 6, 2027 • ST. MARY'S ORTHODOX CHURCH, STATEN ISLAND</span>
+        </div>
+
+        <a href="#contacts" class="uppercase font-cinzel font-extrabold tracking-widest transition bg-gradient-to-b from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-sanctuary-950 inline-flex items-center md:text-xs px-4 py-2 rounded-lg shadow-lg text-[11px]">
+          REGISTER NOW
+        </a>
+      </div>
+
+      <!-- SLIDE-DOWN NAVIGATION MENU -->
+      <nav id="nav-menu" class="w-full bg-sanctuary-950 -translate-y-full absolute border-gold-500/40 border-b-2 duration-300 ease-in-out left-0 opacity-0 pointer-events-none shadow-2xl top-full transform transition-all z-10">
+        <ul class="flex flex-col bg-sanctuary-950 divide-sanctuary-800 divide-y font-cinzel font-bold max-w-7xl mx-auto text-center">
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#home">Home</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#conference">One Day Conference</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#events">Diocesan Gatherings</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#about">About &amp; Mission</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#media">Ministry Media</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#contacts">Register / Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
 
-  <!-- HERO HEADER -->
-  <header class="w-full px-6 max-w-7xl mx-auto pb-8 pt-6 relative space-y-6">
-    <!-- COUNTDOWN TIMER -->
-    <div class="shadow-2xl relative border-2 rounded-2xl bg-slate-950 border-slate-800 p-6">
-      <div class="uppercase font-black tracking-widest text-xs px-4 text-slate-950 transform -top-3 -translate-x-1/2 absolute bg-amber-500 font-norwester left-1/2 py-0.5 rounded-full whitespace-nowrap">
-        COUNTDOWN TO ONE DAY CONFERENCE
-      </div>
-      <div id="countdown-container" class="mx-auto max-w-2xl gap-3 grid grid-cols-4 pt-2 sm:gap-6">
-        <div class="border rounded-xl bg-slate-900 border-amber-500/30 p-3 shadow-inner sm:p-5 text-center">
-          <span id="days" class="font-norwester font-black text-amber-400 block sm:text-5xl text-3xl tracking-wider">00</span>
-          <span class="uppercase font-black tracking-widest sm:text-xs text-[10px] text-gray-400">DAYS</span>
-        </div>
-        <div class="border rounded-xl bg-slate-900 border-amber-500/30 p-3 shadow-inner sm:p-5 text-center">
-          <span id="hours" class="font-norwester font-black text-amber-400 block sm:text-5xl text-3xl tracking-wider">00</span>
-          <span class="uppercase font-black tracking-widest sm:text-xs text-[10px] text-gray-400">HRS</span>
-        </div>
-        <div class="border rounded-xl bg-slate-900 border-amber-500/30 p-3 shadow-inner sm:p-5 text-center">
-          <span id="minutes" class="font-norwester font-black text-amber-400 block sm:text-5xl text-3xl tracking-wider">00</span>
-          <span class="uppercase font-black tracking-widest sm:text-xs text-[10px] text-gray-400">MINS</span>
-        </div>
-        <div class="border rounded-xl bg-slate-900 border-amber-500/30 p-3 shadow-inner sm:p-5 text-center">
-          <span id="seconds" class="font-norwester font-black text-3xl block sm:text-5xl tracking-wider animate-pulse text-white">00</span>
-          <span class="uppercase font-black tracking-widest sm:text-xs text-[10px] text-gray-400">SECS</span>
-        </div>
-      </div>
-      <p id="countdown-status" class="hidden font-black mt-2 text-amber-400 text-center text-xl">CONFERENCE DAY IS HERE!</p>
-    </div>
+  <!-- HERO HEADER (INSPIRED BY THE OFFICIAL FLYER) -->
+  <header class="w-full px-4 sm:px-6 max-w-7xl mx-auto pb-8 pt-6 relative space-y-6">
 
-    <!-- MAIN BANNER -->
-    <div class="border border-slate-800 flex items-center bg-slate-900 p-6 flex-col gap-8 justify-between lg:flex-row overflow-hidden relative rounded-3xl sm:p-10">
-      <div class="pointer-events-none absolute rounded-full -right-20 -top-20 border-8 border-amber-500/10 h-80 w-80"></div>
-      
-      <div class="flex items-center lg:w-1/3 flex-col justify-center text-center">
-        <img src="assets/talmeedo_bw_transparent.png" alt="Talmeedo Logo" class="transition drop-shadow-[0_10px_20px_rgba(245,158,11,0.2)] duration-300 hover:scale-105 sm:w-52 w-44" />
-      </div>
+    <!-- MAIN FLYER HERO CARD -->
+    <div id="conference" class="border-2 border-gold-500/60 sacred-frame bg-gradient-to-b from-sanctuary-900 via-sanctuary-950 to-sanctuary-900 p-6 sm:p-10 lg:p-12 rounded-3xl relative overflow-hidden">
+      <!-- Subtle Sanctuary Arch & Candlelight Glow -->
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(216,183,109,0.18),transparent_65%)]"></div>
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full border border-gold-500/15"></div>
+      <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[440px] h-[440px] rounded-full border border-gold-500/10"></div>
 
-      <div class="lg:text-left lg:w-2/3 space-y-3 text-center">
-        <div class="uppercase text-xs font-bold text-amber-400 border px-3 py-1 rounded-full tracking-widest bg-slate-800 border-amber-500/30 gap-2 inline-flex items-center">
-          ✝️ TALMEEDO MEN'S MINISTRY • ONE-DAY CONFERENCE
-        </div>
-        <h1 class="uppercase font-black font-norwester tracking-wide bg-clip-text bg-gradient-to-r from-white leading-tight sm:text-6xl text-4xl text-transparent to-amber-400 via-slate-100">
-          DISCIPLES FOR <span class="text-amber-500">CHRIST</span>
-        </h1>
-        <p class="font-bold text-gray-300 flex gap-2 items-center justify-center lg:justify-start sm:text-xl text-lg flex-wrap">
-          <span>📅 Saturday, Feb 6, 2027</span>
-          <span class="text-amber-500">•</span>
-          <span>📍 Staten Island, NY</span>
-        </p>
-        <p class="text-gray-400 text-sm max-w-xl">
-          Thank you to every parish, player, and supporter who made the 2026 Basketball Tournament a tremendous success. Join us next in <span class="font-semibold text-amber-400">Staten Island</span> for a one-day gathering of prayer, brotherhood, and spiritual renewal.
-        </p>
+      <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
+        
+        <!-- LEFT / CENTER: EMBLEM & EVENT HEADLINE -->
+        <div class="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
+          
+          <!-- Emblem + Diocesan Header -->
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <div class="relative p-3 rounded-full bg-sanctuary-950/90 border-2 border-gold-500/50 shadow-[0_0_35px_rgba(197,157,69,0.22)]">
+              <img src="assets/talmeedo_bw_transparent.png" alt="Talmeedo Men's Ministry Emblem" class="w-32 sm:w-36 h-auto object-contain transition duration-300 hover:scale-105" />
+            </div>
+            <div class="space-y-1">
+              <p class="font-cinzel text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold-400">
+                Northeast American Diocese
+              </p>
+              <p class="text-slate-300 text-xs sm:text-sm font-medium">
+                Malankara Orthodox Syrian Church
+              </p>
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 font-cinzel text-[11px] font-bold tracking-widest uppercase">
+                  ☦ Men's Ministry Gathering
+                </span>
+              </div>
+            </div>
+          </div>
 
-        <div class="flex lg:justify-start justify-center flex-wrap gap-4 pt-2">
-          <a href="#events" class="uppercase font-black transition cursor-pointer shadow-lg text-slate-950 transform bg-amber-500 glow-amber hover:-translate-y-0.5 hover:bg-amber-400 px-6 rounded-xl text-sm tracking-wider flex gap-2 items-center py-3">
-            EXPLORE UPCOMING EVENTS
-          </a>
-          <a href="#contacts" class="uppercase font-bold tracking-wider bg-slate-800 border border-slate-700 hover:bg-slate-700 px-6 py-3 rounded-xl text-gray-200 text-sm transition">
-            RSVP / GET UPDATES
-          </a>
+          <!-- SAVE THE DATE & ONE DAY CONFERENCE -->
+          <div class="space-y-1 pt-2">
+            <p class="font-cinzel font-extrabold uppercase tracking-[0.25em] text-xl sm:text-2xl text-gold-metallic drop-shadow">
+              SAVE THE DATE
+            </p>
+            <h1 class="font-norwester uppercase tracking-wider text-5xl sm:text-7xl lg:text-[5rem] leading-none text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              ONE DAY CONFERENCE
+            </h1>
+          </div>
+
+          <!-- DATE & VENUE CALLOUT -->
+          <div class="w-full max-w-2xl bg-sanctuary-950/85 border border-gold-500/40 rounded-2xl p-4 sm:p-5 space-y-2 shadow-inner">
+            <div class="flex items-center justify-center lg:justify-start gap-3 text-white font-norwester text-xl sm:text-3xl tracking-wide">
+              <span class="text-gold-400 text-lg">☦</span>
+              <span>SATURDAY, FEBRUARY 6, 2027</span>
+              <span class="text-gold-400 text-lg">☦</span>
+            </div>
+            <div class="border-t border-gold-500/20 pt-2 flex flex-col sm:flex-row sm:items-center justify-center lg:justify-start gap-1 sm:gap-3">
+              <span class="font-cinzel font-extrabold uppercase tracking-wider text-gold-400 text-sm sm:text-base">
+                ST. MARY’S ORTHODOX CHURCH
+              </span>
+              <span class="hidden sm:inline text-gold-500/60">•</span>
+              <span class="font-sans font-bold uppercase tracking-widest text-slate-200 text-xs sm:text-sm">
+                STATEN ISLAND, NY
+              </span>
+            </div>
+          </div>
+
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Stand firm in the Apostolic faith. Join Orthodox men across the Northeast American Diocese for a full day of liturgical prayer, Scriptural teaching, honest brotherhood, and spiritual renewal.
+          </p>
+
+          <!-- PRIMARY ACTION BUTTONS -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1 w-full">
+            <a href="#contacts" class="uppercase font-cinzel font-extrabold tracking-widest transition cursor-pointer shadow-xl text-sanctuary-950 transform bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 glow-gold hover:-translate-y-0.5 hover:brightness-110 px-7 py-3.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+              <span>REGISTER NOW</span>
+              <span>→</span>
+            </a>
+            <a href="#about" class="uppercase font-cinzel font-bold tracking-widest bg-sanctuary-950/90 border border-gold-500/50 hover:border-gold-400 hover:bg-sanctuary-800 px-6 py-3.5 rounded-xl text-gold-300 text-xs sm:text-sm transition">
+              ABOUT TALMEEDO
+            </a>
+          </div>
         </div>
+
+        <!-- RIGHT SIDE: COUNTDOWN TO CONFERENCE -->
+        <div class="w-full lg:w-[360px] shrink-0 bg-sanctuary-950/95 border-2 border-gold-500/50 rounded-2xl p-6 shadow-2xl space-y-5 text-center">
+          <div class="space-y-1">
+            <span class="uppercase font-cinzel font-extrabold tracking-[0.2em] text-xs text-gold-400 block">
+              COUNTDOWN TO CONFERENCE
+            </span>
+            <p class="text-[11px] text-slate-400 uppercase tracking-wider">Feb 6, 2027 • 9:00 AM EST</p>
+          </div>
+
+          <!-- 4-BOX COUNTDOWN -->
+          <div id="countdown-container" class="grid grid-cols-4 gap-2">
+            <div class="border rounded-xl bg-sanctuary-900 border-gold-500/35 py-3 px-1">
+              <span id="days" class="font-norwester text-gold-400 block text-2xl sm:text-3xl tracking-wider">00</span>
+              <span class="uppercase font-bold tracking-widest text-[9px] text-slate-400">DAYS</span>
+            </div>
+            <div class="border rounded-xl bg-sanctuary-900 border-gold-500/35 py-3 px-1">
+              <span id="hours" class="font-norwester text-gold-400 block text-2xl sm:text-3xl tracking-wider">00</span>
+              <span class="uppercase font-bold tracking-widest text-[9px] text-slate-400">HRS</span>
+            </div>
+            <div class="border rounded-xl bg-sanctuary-900 border-gold-500/35 py-3 px-1">
+              <span id="minutes" class="font-norwester text-gold-400 block text-2xl sm:text-3xl tracking-wider">00</span>
+              <span class="uppercase font-bold tracking-widest text-[9px] text-slate-400">MINS</span>
+            </div>
+            <div class="border rounded-xl bg-sanctuary-900 border-gold-500/35 py-3 px-1">
+              <span id="seconds" class="font-norwester text-2xl block sm:text-3xl tracking-wider animate-pulse text-white">00</span>
+              <span class="uppercase font-bold tracking-widest text-[9px] text-slate-400">SECS</span>
+            </div>
+          </div>
+          <p id="countdown-status" class="hidden font-cinzel font-bold text-gold-400 text-base">CONFERENCE DAY IS HERE!</p>
+
+          <div class="border-t border-gold-500/20 pt-4 space-y-3">
+            <p class="font-cinzel font-extrabold uppercase tracking-widest text-sm text-white">
+              OPEN TO ALL ORTHODOX MEN
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              High school seniors, college students, young professionals, husbands, and fathers across the Diocese.
+            </p>
+            <a href="#contacts" class="block w-full uppercase font-cinzel font-extrabold tracking-widest text-xs py-3 px-4 rounded-xl bg-gold-500/15 border border-gold-500 text-gold-300 hover:bg-gold-500 hover:text-sanctuary-950 transition">
+              RESERVE YOUR SPOT BELOW
+            </a>
+          </div>
+        </div>
+
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT AREA -->
-  <main class="w-full px-6 max-w-7xl mx-auto flex-grow py-6 space-y-12">
+  <main class="w-full px-4 sm:px-6 max-w-7xl mx-auto flex-grow py-6 space-y-14">
 
-    <!-- UPCOMING EVENTS & FELLOWSHIPS SECTION -->
-    <section id="events" class="space-y-6 scroll-mt-24">
-      <div class="text-center max-w-2xl mx-auto">
-        <span class="uppercase text-xs font-bold text-amber-400 border px-3 py-1 rounded-full tracking-widest bg-amber-500/10 border-amber-500/20">LOOKING AHEAD</span>
-        <h2 class="uppercase font-black font-norwester tracking-wide mt-2 text-white text-3xl">UPCOMING GATHERINGS</h2>
-        <p class="text-gray-400 mt-1 text-sm">Stay connected with Talmeedo across the Northeast American Diocese.</p>
+    <!-- CONFERENCE & MINISTRY PILLARS -->
+    <section id="events" class="space-y-8 scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="uppercase text-xs font-cinzel font-bold text-gold-400 border px-3.5 py-1 rounded-full tracking-widest bg-gold-500/10 border-gold-500/30">
+          IRON SHARPENS IRON
+        </span>
+        <h2 class="uppercase font-cinzel font-extrabold tracking-wide text-white text-2xl sm:text-4xl">
+          CONFERENCE &amp; DIOCESAN FELLOWSHIP
+        </h2>
+        <p class="text-slate-400 text-sm">
+          Rooted in Holy Scripture, the Sacraments, and the Patristic tradition of the Malankara Orthodox Church.
+        </p>
       </div>
 
-      <!-- FEATURED EVENT: FEB 6 CONFERENCE -->
-      <div class="border-2 border-amber-500/50 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-              FEATURED EVENT • SAVE THE DATE
+      <!-- FEATURED CONFERENCE DETAILS CARD -->
+      <div class="border border-gold-500/40 bg-sanctuary-900/90 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="inline-flex items-center gap-2 bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs font-cinzel font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+              ☦ FEBRUARY 6, 2027 • STATEN ISLAND, NY
             </div>
-            <h3 class="text-2xl sm:text-3xl font-black font-norwester text-white uppercase tracking-wide">
-              TALMEEDO ONE-DAY MEN'S CONFERENCE
+            <h3 class="text-2xl sm:text-3xl font-norwester text-white uppercase tracking-wide">
+              WHAT TO EXPECT AT ST. MARY’S ORTHODOX CHURCH
             </h3>
-            <p class="text-amber-400 font-bold text-sm sm:text-base">
-              📅 Saturday, February 6, 2027 &nbsp;|&nbsp; 📍 Staten Island, NY
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Following the tremendous fellowship of our 2026 Diocesan Basketball Tournament, Talmeedo gathers men together in the sanctuary to focus on spiritual discipline, leadership in the home, and living boldly as Orthodox Christians in today’s world.
             </p>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              A dedicated day of Scriptural reflection, keynote sessions, open roundtable discussions, and Orthodox brotherhood designed to strengthen men (ages 17–55) in their walk with Christ. Full venue details and speaker lineup coming soon.
-            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="bg-sanctuary-950/90 border border-gold-500/25 rounded-xl p-3.5">
+                <p class="font-cinzel font-bold text-gold-400 text-xs uppercase tracking-wider">Liturgical Prayer</p>
+                <p class="text-slate-400 text-xs mt-1">Opening prayer and reflections grounded in the Holy Qurbana and Sheema prayers.</p>
+              </div>
+              <div class="bg-sanctuary-950/90 border border-gold-500/25 rounded-xl p-3.5">
+                <p class="font-cinzel font-bold text-gold-400 text-xs uppercase tracking-wider">Keynote Sessions</p>
+                <p class="text-slate-400 text-xs mt-1">Clergy-led talks confronting modern challenges facing Orthodox men today.</p>
+              </div>
+              <div class="bg-sanctuary-950/90 border border-gold-500/25 rounded-xl p-3.5">
+                <p class="font-cinzel font-bold text-gold-400 text-xs uppercase tracking-wider">Men’s Roundtables</p>
+                <p class="text-slate-400 text-xs mt-1">Candid small-group discussions across age groups, vocations, and parishes.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-            <a href="#contacts" class="uppercase font-black text-center transition cursor-pointer shadow-lg text-slate-950 bg-amber-500 hover:bg-amber-400 px-6 py-3.5 rounded-xl text-xs tracking-wider">
-              REGISTER INTEREST
-            </a>
-            <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="uppercase font-bold text-center tracking-wider bg-slate-950 border border-slate-700 hover:border-amber-500/50 px-6 py-3.5 rounded-xl text-gray-200 text-xs transition">
-              FOLLOW @TALMEEDO FOR UPDATES
-            </a>
+          <div class="bg-sanctuary-950 border border-gold-500/35 rounded-2xl p-6 space-y-4">
+            <h4 class="font-cinzel font-extrabold uppercase tracking-wider text-gold-400 text-base border-b border-gold-500/20 pb-2">
+              EVENT SUMMARY
+            </h4>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold-400 font-bold">Date:</span>
+                <span>Saturday, February 6, 2027</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold-400 font-bold">Host:</span>
+                <span>St. Mary’s Orthodox Church, Staten Island, NY</span>
+              </li>
+            </ul>
+            <div class="pt-2">
+              <a href="#contacts" class="block w-full uppercase font-cinzel font-extrabold text-center transition cursor-pointer shadow-lg text-sanctuary-950 bg-gradient-to-b from-gold-300 to-gold-500 hover:brightness-110 px-5 py-3 rounded-xl text-xs tracking-widest">
+                REGISTER / REQUEST INFO
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- RECURRING MINISTRY PILLARS -->
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div class="border border-slate-800 flex items-start rounded-2xl bg-slate-900 gap-4 p-6 shadow-xl">
-          <div class="border rounded-xl p-3.5 text-2xl bg-amber-500/10 border-amber-500/20 text-amber-400">🗓️</div>
+        <div class="border border-gold-500/25 flex items-start rounded-2xl bg-sanctuary-900/90 gap-4 p-6 shadow-xl">
+          <div class="border rounded-xl p-3.5 text-xl bg-gold-500/10 border-gold-500/30 text-gold-400 font-cinzel font-bold">☦</div>
           <div>
-            <h3 class="uppercase font-norwester text-lg text-white">MONTHLY FELLOWSHIPS</h3>
-            <p class="text-gray-400 text-xs mt-1 leading-relaxed">First Friday of every month in Philadelphia and the Brooklyn / Queens / Long Island area.</p>
+            <h3 class="uppercase font-cinzel font-bold text-base text-white tracking-wide">CONFERENCES &amp; RETREATS</h3>
+            <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Focused one-day conferences and regional retreats uniting men across the Diocese in prayer, teaching, and renewal.</p>
           </div>
         </div>
 
-        <div class="border border-slate-800 flex items-start rounded-2xl bg-slate-900 gap-4 p-6 shadow-xl">
-          <div class="border rounded-xl p-3.5 text-2xl bg-blue-500/10 border-blue-500/20 text-blue-400">⛰️</div>
+        <div class="border border-gold-500/25 flex items-start rounded-2xl bg-sanctuary-900/90 gap-4 p-6 shadow-xl">
+          <div class="border rounded-xl p-3.5 text-xl bg-gold-500/10 border-gold-500/30 text-gold-400 font-cinzel font-bold">⛰️</div>
           <div>
-            <h3 class="uppercase font-norwester text-lg text-white">ANNUAL SUMMER RETREAT</h3>
-            <p class="text-gray-400 text-xs mt-1 leading-relaxed">Spiritual renewal and fellowship at our Holy Transfiguration Retreat Center.</p>
+            <h3 class="uppercase font-cinzel font-bold text-base text-white tracking-wide">ANNUAL SUMMER RETREAT</h3>
+            <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Spiritual renewal, ascetic discipline, and brotherhood at our Holy Transfiguration Retreat Center.</p>
           </div>
         </div>
 
-        <div class="border border-slate-800 flex items-start rounded-2xl bg-slate-900 gap-4 p-6 shadow-xl">
-          <div class="border rounded-xl p-3.5 text-2xl bg-emerald-500/10 border-emerald-500/20 text-emerald-400">🤝</div>
+        <div class="border border-gold-500/25 flex items-start rounded-2xl bg-sanctuary-900/90 gap-4 p-6 shadow-xl">
+          <div class="border rounded-xl p-3.5 text-xl bg-gold-500/10 border-gold-500/30 text-gold-400 font-cinzel font-bold">🛡️</div>
           <div>
-            <h3 class="uppercase font-norwester text-lg text-white">BROTHERHOOD &amp; SERVICE</h3>
-            <p class="text-gray-400 text-xs mt-1 leading-relaxed">Mentoring the next generation of Orthodox men and serving our local parishes.</p>
+            <h3 class="uppercase font-cinzel font-bold text-base text-white tracking-wide">BROTHERHOOD &amp; SERVICE</h3>
+            <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Mentoring the next generation of Orthodox men to stand strong as sons, husbands, and fathers.</p>
           </div>
         </div>
       </div>
@@ -201,42 +347,50 @@
 
     <!-- ABOUT SECTION & MISSION MODAL -->
     <section id="about" class="space-y-8 scroll-mt-24">
-      <div class="border border-slate-800 bg-slate-900 rounded-3xl overflow-hidden relative shadow-2xl p-8 text-center">
-        <div class="pointer-events-none absolute rounded-full -bottom-10 -left-10 bg-amber-500/10 blur-2xl h-36 w-36"></div>
-        <h2 class="uppercase font-black font-norwester tracking-wide sm:text-3xl text-2xl mb-3 text-amber-500">WHAT IS TALMEEDO?</h2>
-        <p class="mx-auto max-w-2xl leading-relaxed mb-6 text-gray-200 text-lg">
-          <span class="font-bold text-blue-300">Talmeedo</span> or <span class="font-bold text-blue-300">Talmido</span> in Syriac (<span class="font-serif text-amber-400">ܬܰܠܡܝܼܕܳܐ</span>) means <span class="italic">disciple</span>. We exist to unite men across our Orthodox communities through spiritual growth, brotherhood, and fellowship.
+      <div class="border border-gold-500/35 bg-sanctuary-900/95 rounded-3xl overflow-hidden relative shadow-2xl p-8 sm:p-10 text-center">
+        <div class="pointer-events-none absolute rounded-full -bottom-12 -left-12 bg-gold-500/10 blur-2xl h-44 w-44"></div>
+        <div class="pointer-events-none absolute rounded-full -top-12 -right-12 bg-gold-500/10 blur-2xl h-44 w-44"></div>
+
+        <span class="uppercase font-cinzel text-xs font-bold tracking-[0.2em] text-gold-400 block mb-2">
+          SYRIAC HERITAGE • APOSTOLIC CALLING
+        </span>
+        <h2 class="uppercase font-cinzel font-extrabold tracking-wide sm:text-3xl text-2xl mb-4 text-white">
+          WHAT IS TALMEEDO?
+        </h2>
+        <p class="mx-auto max-w-2xl leading-relaxed mb-6 text-slate-200 text-base sm:text-lg">
+          <span class="font-bold text-gold-300">Talmeedo</span> or <span class="font-bold text-gold-300">Talmido</span> in Syriac (<span class="font-serif text-gold-400 text-xl">ܬܰܠܡܝܼܕܳܐ</span>) means <span class="italic text-gold-200">disciple</span>. We exist to consecrate and unite men across our Orthodox parishes through spiritual discipline, brotherhood, and life in Christ.
         </p>
 
-        <button id="openMissionModal" type="button" class="uppercase font-black tracking-widest hover:bg-amber-500 hover:text-slate-950 bg-slate-950 border border-amber-500/40 cursor-pointer duration-300 gap-2 group hover:border-amber-500 inline-flex items-center px-6 py-3 rounded-xl shadow-lg text-amber-400 text-xs transition-all">
+        <button id="openMissionModal" type="button" class="uppercase font-cinzel font-extrabold tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 bg-sanctuary-950 border border-gold-500/50 cursor-pointer duration-300 gap-2.5 group hover:border-gold-400 inline-flex items-center px-6 py-3.5 rounded-xl shadow-lg text-gold-300 text-xs transition-all">
           <span>DISCOVER OUR MISSION, GOALS &amp; ROOTS</span>
-          <svg class="transition-transform duration-200 group-hover:translate-x-1 h-4 transform w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" />
+          <svg class="transition-transform duration-200 group-hover:translate-x-1 h-4 transform w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" />
           </svg>
         </button>
 
-        <dialog id="missionModal" class="w-full backdrop:bg-slate-950/80 bg-transparent outline-none p-4 rounded-3xl max-w-4xl">
-          <div class="flex flex-col bg-slate-900 overflow-hidden relative border-2 border-amber-500/40 rounded-2xl shadow-2xl max-h-[85vh] text-left">
-            <div class="flex items-center border-slate-800 bg-slate-950 p-4 justify-between border-b sticky top-0 z-10">
-              <h3 class="uppercase font-norwester text-lg text-amber-400 tracking-wider">TALMEEDO MEN'S MINISTRY</h3>
-              <button id="closeMissionModal" type="button" class="font-bold text-gray-400 cursor-pointer hover:bg-slate-800 hover:text-amber-400 leading-none p-1.5 rounded-lg text-xl transition">✕</button>
+        <!-- PRESERVED MISSION MODAL DIALOG -->
+        <dialog id="missionModal" class="w-full backdrop:bg-sanctuary-950/85 bg-transparent outline-none p-4 rounded-3xl max-w-4xl">
+          <div class="flex flex-col bg-sanctuary-900 overflow-hidden relative border-2 border-gold-500/50 rounded-2xl shadow-2xl max-h-[85vh] text-left">
+            <div class="flex items-center border-gold-500/30 bg-sanctuary-950 p-4 justify-between border-b sticky top-0 z-10">
+              <h3 class="uppercase font-cinzel font-bold text-base sm:text-lg text-gold-400 tracking-wider">☦ TALMEEDO MEN'S MINISTRY</h3>
+              <button id="closeMissionModal" type="button" class="font-bold text-slate-400 cursor-pointer hover:bg-sanctuary-800 hover:text-gold-400 leading-none p-1.5 rounded-lg text-xl transition">✕</button>
             </div>
             
-            <div class="leading-relaxed overflow-y-auto p-6 sm:p-8 sm:text-base space-y-6 text-gray-300 text-sm">
+            <div class="leading-relaxed overflow-y-auto p-6 sm:p-8 sm:text-base space-y-6 text-slate-300 text-sm">
               
-              <!-- SCRIPTURAL QUOTE -->
-              <div class="border-l-4 border-amber-500 bg-slate-950 p-4 rounded-r-xl italic text-amber-300 text-xs sm:text-sm">
+              <!-- SCRIPTURAL / LITURGICAL QUOTE -->
+              <div class="border-l-4 border-gold-500 bg-sanctuary-950 p-4 rounded-r-xl italic text-gold-300 text-xs sm:text-sm">
                 "Come, ye sinners, and implore, seek forgiveness here. To one knocking at the door openeth the Lord. He that asketh doth receive, he that seeketh, he shall find."
               </div>
 
               <!-- MOVEMENT OVERVIEW -->
               <div>
-                <h4 class="uppercase font-black font-norwester tracking-wide mb-2 text-amber-400 text-xl">The Movement</h4>
+                <h4 class="uppercase font-cinzel font-extrabold tracking-wide mb-2 text-gold-400 text-lg sm:text-xl">The Movement</h4>
                 <p class="mb-3">
                   The Northeast American Diocese has started a movement—calling men from all ages, all walks of life, and all vocations—to join a movement for our sons and daughters, for our girlfriends, for our wives—for ourselves—to transform ourselves to be who we are called to be—<strong class="text-white">HOLY</strong>—to be <strong class="text-white">Men for Christ</strong>.
                 </p>
                 <p class="mb-3">
-                  <strong class="text-amber-400">Talmeedo</strong>—a Syriac word (<span class="font-serif">ܬܰܠܡܝܼܕܳܐ</span>) meaning <em>disciple</em>—is a ministry of our Diocese designed to dedicate/consecrate men to Christ—so we can ensure the world does not define who we are called to be, but to align ourselves to what Christ has called us to be. Talmeedo ministry looks to the examples of the Holy Apostles, men with different characteristics, from different walks of life, with different personalities, as they permitted Christ to transform them into extraordinary men.
+                  <strong class="text-gold-400">Talmeedo</strong>—a Syriac word (<span class="font-serif">ܬܰܠܡܝܼܕܳܐ</span>) meaning <em>disciple</em>—is a ministry of our Diocese designed to dedicate/consecrate men to Christ—so we can ensure the world does not define who we are called to be, but to align ourselves to what Christ has called us to be. Talmeedo ministry looks to the examples of the Holy Apostles, men with different characteristics, from different walks of life, with different personalities, as they permitted Christ to transform them into extraordinary men.
                 </p>
                 <p>
                   Being an Orthodox Christian man in today's world is tough. There are struggles, addictions, challenges, and temptations, which can make us stray from Christ, ruin relationships, or even worse—destroy us and those around us. This ministry will help strengthen our men and edify them as a teenager, college student, a single guy, a single parent, a professional, a young husband, a new father, or a struggling parent.
@@ -244,18 +398,18 @@
               </div>
 
               <!-- ABOUT US -->
-              <div class="border-t border-slate-800 pt-5">
-                <h4 class="uppercase font-black font-norwester tracking-wide mb-3 text-amber-400 text-xl">About Us</h4>
-                <ul class="list-disc list-inside space-y-2 text-gray-300">
+              <div class="border-t border-sanctuary-800 pt-5">
+                <h4 class="uppercase font-cinzel font-extrabold tracking-wide mb-3 text-gold-400 text-lg sm:text-xl">About Us</h4>
+                <ul class="list-disc list-inside space-y-2 text-slate-300">
                   <li>Talmeedo Men's Ministry strives to transform men ages 17-55 of the Northeast American Diocese into disciples of Christ by strengthening them through brotherhood and engaging in the Scriptural, Sacramental, and Ascetic Life of the Church.</li>
                   <li>Talmeedo aims to draw from the sacred teachings of the Orthodox Christian faith which teaches us that God calls men to seek first the Kingdom of Heaven, obtain virtues, and purity of heart.</li>
                 </ul>
               </div>
 
               <!-- OUR GOALS -->
-              <div class="border-t border-slate-800 pt-5">
-                <h4 class="uppercase font-black font-norwester tracking-wide mb-3 text-amber-400 text-xl">Our Goals</h4>
-                <ul class="list-disc list-inside space-y-2 text-gray-300">
+              <div class="border-t border-sanctuary-800 pt-5">
+                <h4 class="uppercase font-cinzel font-extrabold tracking-wide mb-3 text-gold-400 text-lg sm:text-xl">Our Goals</h4>
+                <ul class="list-disc list-inside space-y-2 text-slate-300">
                   <li>Regular gatherings of men to foster relationships and vibrant lives that lead them toward the Truth of the Church through Prayer, Holy Scriptures, and the Holy Sacraments.</li>
                   <li>To mentor the next generation of men to understand the role of a brother, father, and son in the Orthodox Church.</li>
                   <li>To serve the community and help bear the crosses of those who are struggling in their daily lives.</li>
@@ -263,8 +417,8 @@
               </div>
 
               <!-- FELLOWSHIPS & ACTIVITIES -->
-              <div class="border-t border-slate-800 pt-5">
-                <h4 class="uppercase font-black font-norwester tracking-wide mb-2 text-amber-400 text-xl">Fellowships &amp; Retreats</h4>
+              <div class="border-t border-sanctuary-800 pt-5">
+                <h4 class="uppercase font-cinzel font-extrabold tracking-wide mb-2 text-gold-400 text-lg sm:text-xl">Fellowships &amp; Retreats</h4>
                 <p class="mb-3">
                   Talmeedo has monthly men’s fellowships the first Friday of every month in Philadelphia, and the Brooklyn/Queens/Long Island area, where fruitful discussion and comradery is strengthened. In addition to the monthly fellowships, there are seminars, and conferences that take place which address the struggles and concerns of men. A popular ministry of Talmeedo has also been our annual summer retreat at our Holy Transfiguration Retreat Center.
                 </p>
@@ -274,24 +428,24 @@
               </div>
 
               <!-- LEADERSHIP & CONTACT INFO -->
-              <div class="border-t border-slate-800 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-slate-950 p-4 rounded-xl border">
+              <div class="border-t border-sanctuary-800 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-sanctuary-950 p-4 rounded-xl border border-gold-500/20">
                 <div>
-                  <h5 class="uppercase font-bold text-amber-400 mb-1">Ministry Leadership</h5>
+                  <h5 class="uppercase font-cinzel font-bold text-gold-400 mb-1.5">Ministry Leadership</h5>
                   <p><strong class="text-white">Spiritual Advisor:</strong> Rev. Fr. Antonios (Roby) Antony</p>
                   <p><strong class="text-white">General Secretary:</strong> Joel Thomas</p>
                   <p><strong class="text-white">General Treasurer:</strong> Joshin Abraham</p>
                 </div>
                 <div>
-                  <h5 class="uppercase font-bold text-amber-400 mb-1">Diocesan Details</h5>
-                  <p><strong class="text-white">Official Email:</strong> <a href="mailto:Talmeedo@neamericandiocese.org" class="text-amber-400 hover:underline">Talmeedo@neamericandiocese.org</a></p>
-                  <p><strong class="text-white">Instagram:</strong> <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">@Talmeedo</a> | <strong class="text-white">Facebook:</strong> <a href="https://fb.me/talmeedo" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">@Talmeedo</a></p>
-                  <p class="italic text-gray-400 mt-1">"If we gain our brother, we have gained God" - St. Anthony</p>
+                  <h5 class="uppercase font-cinzel font-bold text-gold-400 mb-1.5">Diocesan Details</h5>
+                  <p><strong class="text-white">Official Email:</strong> <a href="mailto:Talmeedo@neamericandiocese.org" class="text-gold-400 hover:underline">Talmeedo@neamericandiocese.org</a></p>
+                  <p><strong class="text-white">Instagram:</strong> <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">@Talmeedo</a> | <strong class="text-white">Facebook:</strong> <a href="https://fb.me/talmeedo" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">@Talmeedo</a></p>
+                  <p class="italic text-slate-400 mt-1">"If we gain our brother, we have gained God" - St. Anthony</p>
                 </div>
               </div>
 
-              <div class="border border-slate-800 bg-slate-950 rounded-xl flex flex-col gap-2 items-center justify-between p-4 sm:flex-row text-gray-400 text-xs">
+              <div class="border border-gold-500/20 bg-sanctuary-950 rounded-xl flex flex-col gap-2 items-center justify-between p-4 sm:flex-row text-slate-400 text-xs">
                 <span>Official Ministry of the Northeast American Diocese</span>
-                <a href="https://www.neamericandiocese.org/menu/main-menu/talmeedo/102" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-400 inline-flex items-center gap-1 hover:underline">
+                <a href="https://www.neamericandiocese.org/menu/main-menu/talmeedo/102" target="_blank" rel="noopener noreferrer" class="font-bold text-gold-400 inline-flex items-center gap-1 hover:underline">
                   <span>View Official Page</span>
                   <span>↗</span>
                 </a>
@@ -304,17 +458,17 @@
 
     <!-- INSTAGRAM MEDIA FEED -->
     <section id="media" class="max-w-3xl mx-auto scroll-mt-24">
-      <div class="border border-slate-800 flex bg-slate-900 shadow-xl flex-col h-[500px] overflow-hidden rounded-3xl">
-        <div class="flex items-center border-slate-800 bg-slate-950 p-4 justify-between border-b">
+      <div class="border border-gold-500/35 flex bg-sanctuary-900 shadow-2xl flex-col h-[520px] overflow-hidden rounded-3xl">
+        <div class="flex items-center border-gold-500/25 bg-sanctuary-950 p-4 sm:px-6 justify-between border-b">
           <div>
-            <h3 class="uppercase font-black font-norwester text-amber-400 text-lg">MINISTRY MEDIA</h3>
-            <p class="text-gray-400 text-xs">Follow @talmeedo for tournament recaps &amp; conference announcements</p>
+            <h3 class="uppercase font-cinzel font-extrabold text-gold-400 text-base sm:text-lg tracking-wider">MINISTRY MEDIA</h3>
+            <p class="text-slate-400 text-xs">Follow @talmeedo for conference schedules, speakers &amp; brotherhood updates</p>
           </div>
-          <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="border font-bold py-1 text-xs px-2.5 rounded bg-pink-500/10 border-pink-500/20 text-pink-400 hover:underline">
+          <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="border font-cinzel font-bold py-1.5 text-xs px-3 rounded-lg bg-gold-500/10 border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-sanctuary-950 transition">
             @TALMEEDO
           </a>
         </div>
-        <div class="flex items-center bg-slate-950 justify-center flex-grow p-3">
+        <div class="flex items-center bg-sanctuary-950 justify-center flex-grow p-3">
           <iframe 
             id="instagram-embed-0"
             src="https://www.instagram.com/talmeedo/embed/" 
@@ -329,66 +483,72 @@
       </div>
     </section>
 
-    <!-- CONTACT US SECTION -->
-    <section id="contacts" class="border border-slate-800 bg-slate-900 p-6 rounded-3xl overflow-hidden relative scroll-mt-24 shadow-2xl sm:p-8">
+    <!-- CONTACT & REGISTRATION SECTION -->
+    <section id="contacts" class="border border-gold-500/40 bg-sanctuary-900/95 p-6 rounded-3xl overflow-hidden relative scroll-mt-24 shadow-2xl sm:p-10">
       <div class="mx-auto max-w-3xl space-y-6">
-        <div class="text-center">
-          <span class="uppercase text-xs font-bold text-amber-400 border px-3 py-1 rounded-full tracking-widest bg-amber-500/10 border-amber-500/20">GET IN TOUCH</span>
-          <h3 class="uppercase font-black font-norwester tracking-wide mt-2 text-white sm:text-3xl text-2xl">CONTACT US</h3>
-          <p class="text-gray-400 text-xs mt-1">Submit an inquiry below for updates on the February 6th conference or upcoming fellowships.</p>
+        <div class="text-center space-y-2">
+          <span class="uppercase text-xs font-cinzel font-bold text-gold-400 border px-3.5 py-1 rounded-full tracking-widest bg-gold-500/10 border-gold-500/30">
+            FEB 6, 2027 • ST. MARY'S ORTHODOX CHURCH
+          </span>
+          <h3 class="uppercase font-cinzel font-extrabold tracking-wide text-white sm:text-3xl text-2xl">
+            JOIN THE BROTHERHOOD
+          </h3>
+          <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto">
+            Sign up below to save your spot for the One Day Conference or reach out to the Talmeedo team.
+          </p>
         </div>
 
         <form action="https://formsubmit.co/talmeedo@neamericandiocese.org" method="POST" class="space-y-5">
-          <input type="hidden" name="_subject" value="New Inquiry from Talmeedo Website (Feb 6 Conference)" />
+          <input type="hidden" name="_subject" value="Talmeedo One Day Conference (Feb 6, 2027 - Staten Island)" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
 
           <!-- NAME & EMAIL -->
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="name" class="uppercase text-xs font-bold block mb-1 text-gray-300 tracking-wider">Your Name <span class="text-amber-500">*</span></label>
-              <input id="name" name="name" type="text" placeholder="John Doe" required class="border border-slate-800 bg-slate-950 transition focus:border-amber-500 focus:outline-none placeholder-gray-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+              <label for="name" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Your Name <span class="text-gold-400">*</span></label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
             </div>
             <div>
-              <label for="email" class="uppercase text-xs font-bold block mb-1 text-gray-300 tracking-wider">Email Address <span class="text-amber-500">*</span></label>
-              <input id="email" name="email" type="email" placeholder="john@example.com" required class="border border-slate-800 bg-slate-950 transition focus:border-amber-500 focus:outline-none placeholder-gray-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+              <label for="email" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Email Address <span class="text-gold-400">*</span></label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
             </div>
           </div>
 
           <!-- PARISH / ORGANIZATION -->
           <div>
-            <label for="parish" class="uppercase text-xs font-bold block mb-1 text-gray-300 tracking-wider">Parish / Organization <span class="text-amber-500">*</span></label>
-            <input id="parish" name="parish" type="text" placeholder="St. George Orthodox Church" required class="border border-slate-800 bg-slate-950 transition focus:border-amber-500 focus:outline-none placeholder-gray-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+            <label for="parish" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Parish / Organization <span class="text-gold-400">*</span></label>
+            <input id="parish" name="parish" type="text" placeholder="St. Mary's Orthodox Church" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
           </div>
 
           <!-- AGE RANGE RADIO GROUP -->
-          <fieldset class="space-y-2 border border-slate-800 bg-slate-950/60 p-4 rounded-xl">
-            <legend class="uppercase text-xs font-bold text-gray-300 tracking-wider px-1">Age Range <span class="text-amber-500">*</span></legend>
+          <fieldset class="space-y-2 border border-sanctuary-700 bg-sanctuary-950/70 p-4 rounded-xl">
+            <legend class="uppercase text-xs font-cinzel font-bold text-slate-300 tracking-wider px-1.5">Age Range <span class="text-gold-400">*</span></legend>
             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3 pt-1">
-              <label class="flex items-center gap-3 border border-slate-800 bg-slate-950 p-3 rounded-xl cursor-pointer transition hover:border-amber-500/50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-500/10">
-                <input type="radio" name="age_range" value="High school / College" required class="h-4 w-4 accent-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500" />
-                <span class="text-sm font-medium text-gray-200">High school / College</span>
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="radio" name="age_range" value="High school / College" required class="h-4 w-4 accent-amber-500 bg-sanctuary-900 border-sanctuary-700 focus:ring-gold-500" />
+                <span class="text-sm font-medium text-slate-200">High school / College</span>
               </label>
 
-              <label class="flex items-center gap-3 border border-slate-800 bg-slate-950 p-3 rounded-xl cursor-pointer transition hover:border-amber-500/50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-500/10">
-                <input type="radio" name="age_range" value="Post college to 30" required class="h-4 w-4 accent-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500" />
-                <span class="text-sm font-medium text-gray-200">Post college to 30</span>
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="radio" name="age_range" value="Post college to 30" required class="h-4 w-4 accent-amber-500 bg-sanctuary-900 border-sanctuary-700 focus:ring-gold-500" />
+                <span class="text-sm font-medium text-slate-200">Post college to 30</span>
               </label>
 
-              <label class="flex items-center gap-3 border border-slate-800 bg-slate-950 p-3 rounded-xl cursor-pointer transition hover:border-amber-500/50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-500/10">
-                <input type="radio" name="age_range" value="31+" required class="h-4 w-4 accent-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500" />
-                <span class="text-sm font-medium text-gray-200">31+</span>
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="radio" name="age_range" value="31+" required class="h-4 w-4 accent-amber-500 bg-sanctuary-900 border-sanctuary-700 focus:ring-gold-500" />
+                <span class="text-sm font-medium text-slate-200">31+</span>
               </label>
             </div>
           </fieldset>
 
           <!-- MESSAGE (OPTIONAL) -->
           <div>
-            <label for="message" class="uppercase text-xs font-bold block mb-1 text-gray-300 tracking-wider">Message (Optional)</label>
-            <textarea id="message" name="message" rows="4" placeholder="Interested in the Feb 6th Staten Island conference or monthly fellowships? Let us know!" class="border border-slate-800 bg-slate-950 transition focus:border-amber-500 focus:outline-none placeholder-gray-600 px-4 py-3 rounded-xl text-sm text-white w-full"></textarea>
+            <label for="message" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Message (Optional)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Registering for the Feb 6th One Day Conference at St. Mary's Orthodox Church, Staten Island..." class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full"></textarea>
           </div>
 
-          <button type="submit" class="uppercase font-black transition cursor-pointer shadow-lg text-slate-950 transform bg-amber-500 glow-amber hover:-translate-y-0.5 hover:bg-amber-400 px-6 rounded-xl text-sm tracking-wider py-3.5 w-full">
+          <button type="submit" class="uppercase font-cinzel font-extrabold transition cursor-pointer shadow-xl text-sanctuary-950 transform bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 glow-gold hover:-translate-y-0.5 hover:brightness-110 px-6 rounded-xl text-sm tracking-widest py-3.5 w-full">
             SEND MESSAGE
           </button>
         </form>
@@ -397,23 +557,31 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="w-full bg-slate-950 border-slate-800 border-t mt-12 py-8">
-    <div class="mx-auto px-6 max-w-4xl space-y-4 text-center">
-      <div class="flex items-center space-x-6 justify-center">
-        <a href="https://fb.me/talmeedo" target="_blank" rel="noopener noreferrer" class="transition hover:scale-110">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" class="h-6 w-6" />
+  <!-- FOOTER (MATCHING FLYER BOTTOM BAR + DIOCESAN ATTRIBUTION) -->
+  <footer class="w-full bg-sanctuary-950 border-gold-500/40 border-t-2 mt-14 py-8">
+    <div class="mx-auto px-6 max-w-4xl space-y-5 text-center">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 justify-center text-xs sm:text-sm font-bold text-slate-200">
+        <a href="https://fb.me/talmeedo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition hover:text-gold-400">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" class="h-5 w-5" />
+          <span>@talmeedo</span>
         </a>
-        <span class="uppercase text-xs font-bold tracking-widest text-gray-400">FOLLOW US @TALMEEDO</span>
-        <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="transition hover:scale-110">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram" class="h-6 w-6" />
+        <span class="text-gold-500">•</span>
+        <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition hover:text-gold-400">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram" class="h-5 w-5" />
+          <span>@talmeedo</span>
+        </a>
+        <span class="text-gold-500">•</span>
+        <a href="https://talmeedo.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 transition hover:text-gold-400">
+          <span class="text-gold-400">🌐</span>
+          <span>talmeedo.org</span>
         </a>
       </div>
-      <p class="text-gray-500 text-xs">
+
+      <p class="text-slate-400 text-xs leading-relaxed">
         &copy; <span id="currentYear"></span> Talmeedo Men's Ministry of the 
-        <a href="https://neamericandiocese.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-400">Northeast American Diocese</a> 
+        <a href="https://neamericandiocese.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold-400">Northeast American Diocese</a> 
         of the 
-        <a href="https://mosc.in" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-400">Malankara Orthodox Syrian Church</a>.
+        <a href="https://mosc.in" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold-400">Malankara Orthodox Syrian Church</a>.
       </p>
     </div>
   </footer>
@@ -503,7 +671,7 @@
       });
     });
 
-    // Countdown Timer logic for One Day Conference
+    // Countdown Timer logic for One Day Conference (Feb 6, 2027)
     function updateCountdown() {
       const now = new Date().getTime();
       const eventDate = new Date('February 6, 2027 09:00:00').getTime();
@@ -529,4 +697,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
   </script>
-<script src="//www.instagram.com/embed.js" async></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9eb59faa0fb64922a45327388dbedc06"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+  <script src="//www.instagram.com/embed.js" async></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9eb59faa0fb64922a45327388dbedc06"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
