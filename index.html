@@ -112,11 +112,10 @@
       <nav id="nav-menu" class="w-full bg-sanctuary-950 -translate-y-full absolute border-gold-500/40 border-b-2 duration-300 ease-in-out left-0 opacity-0 pointer-events-none shadow-2xl top-full transform transition-all z-10">
         <ul class="flex flex-col bg-sanctuary-950 divide-sanctuary-800 divide-y font-cinzel font-bold max-w-7xl mx-auto text-center">
           <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#home">Home</a></li>
-          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#conference">One Day Conference</a></li>
-          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#events">Diocesan Gatherings</a></li>
-          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#about">About &amp; Mission</a></li>
-          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#media">Ministry Media</a></li>
-          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#contacts">Register / Contact</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#events">Events</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#about">About</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#media">Media</a></li>
+          <li><a class="uppercase tracking-widest hover:bg-gold-500 hover:text-sanctuary-950 block nav-link py-4 text-sm text-slate-200 transition" href="#contacts">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -456,30 +455,58 @@
       </div>
     </section>
 
-    <!-- INSTAGRAM MEDIA FEED -->
-    <section id="media" class="max-w-3xl mx-auto scroll-mt-24">
-      <div class="border border-gold-500/35 flex bg-sanctuary-900 shadow-2xl flex-col h-[520px] overflow-hidden rounded-3xl">
-        <div class="flex items-center border-gold-500/25 bg-sanctuary-950 p-4 sm:px-6 justify-between border-b">
-          <div>
-            <h3 class="uppercase font-cinzel font-extrabold text-gold-400 text-base sm:text-lg tracking-wider">MINISTRY MEDIA</h3>
-            <p class="text-slate-400 text-xs">Follow @talmeedo for conference schedules, speakers &amp; brotherhood updates</p>
+    <!-- MINISTRY MEDIA & CONFERENCE VENUE MAP SIDE BY SIDE -->
+    <section id="media" class="max-w-6xl mx-auto scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- INSTAGRAM MEDIA FEED -->
+        <div class="border border-gold-500/35 flex bg-sanctuary-900 shadow-2xl flex-col h-[520px] overflow-hidden rounded-3xl">
+          <div class="flex items-center border-gold-500/25 bg-sanctuary-950 p-4 sm:px-6 justify-between border-b gap-3">
+            <div>
+              <h3 class="uppercase font-cinzel font-extrabold text-gold-400 text-base sm:text-lg tracking-wider">MEDIA</h3>
+              <p class="text-slate-400 text-xs">Follow @talmeedo for conference updates &amp; brotherhood highlights</p>
+            </div>
+            <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="border font-cinzel font-bold py-1.5 text-xs px-3 rounded-lg bg-gold-500/10 border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-sanctuary-950 transition shrink-0">
+              @TALMEEDO
+            </a>
           </div>
-          <a href="https://instagram.com/talmeedo" target="_blank" rel="noopener noreferrer" class="border font-cinzel font-bold py-1.5 text-xs px-3 rounded-lg bg-gold-500/10 border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-sanctuary-950 transition">
-            @TALMEEDO
-          </a>
+          <div class="flex items-center bg-sanctuary-950 justify-center flex-grow p-3">
+            <iframe 
+              id="instagram-embed-0"
+              src="https://www.instagram.com/talmeedo/embed/" 
+              class="instagram-media instagram-media-rendered"
+              style="background: #fff; max-width: 540px; width: 100%; height: 100%; border-radius: 12px; border: none; display: block;" 
+              frameborder="0" 
+              scrolling="auto" 
+              allowtransparency="true" 
+              allowfullscreen="true">
+            </iframe>
+          </div>
         </div>
-        <div class="flex items-center bg-sanctuary-950 justify-center flex-grow p-3">
-          <iframe 
-            id="instagram-embed-0"
-            src="https://www.instagram.com/talmeedo/embed/" 
-            class="instagram-media instagram-media-rendered"
-            style="background: #fff; max-width: 540px; width: 100%; height: 100%; border-radius: 12px; border: none; display: block;" 
-            frameborder="0" 
-            scrolling="auto" 
-            allowtransparency="true" 
-            allowfullscreen="true">
-          </iframe>
+
+        <!-- CONFERENCE VENUE LOCATION MAP -->
+        <div class="border border-gold-500/35 flex bg-sanctuary-900 shadow-2xl flex-col h-[520px] overflow-hidden rounded-3xl">
+          <div class="flex items-center border-gold-500/25 bg-sanctuary-950 p-4 sm:px-6 justify-between border-b gap-3">
+            <div>
+              <h3 class="uppercase font-cinzel font-extrabold text-gold-400 text-base sm:text-lg tracking-wider">LOCATION</h3>
+              <p class="text-slate-400 text-xs">St. Mary’s Orthodox Church • Staten Island, NY</p>
+            </div>
+            <span class="border font-cinzel font-bold py-1.5 text-xs px-3 rounded-lg bg-gold-500/10 border-gold-500/35 text-gold-300 shrink-0">
+              FEB 6, 2027
+            </span>
+          </div>
+          <div class="flex items-center bg-sanctuary-950 justify-center flex-grow p-3">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3027.6546868309288!2d-74.1325367!3d40.6374967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24ddd8227f4f5%3A0xfe994f3f35acd88e!2sSt%20Mary's%20Orthodox%20Church!5e0!3m2!1sen!2sus!4v1796951256078!5m2!1sen!2sus"
+              class="w-full h-full rounded-xl border-0"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -698,5 +725,8 @@
     setInterval(updateCountdown, 1000);
   </script>
   <script src="//www.instagram.com/embed.js" async></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9eb59faa0fb64922a45327388dbedc06"}'></script><!-- End Cloudflare Web Analytics -->
-</body></html>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9eb59faa0fb64922a45327388dbedc06"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
