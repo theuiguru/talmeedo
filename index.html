@@ -507,65 +507,100 @@
             FEB 6, 2027 • ST. MARY'S ORTHODOX CHURCH
           </span>
           <h3 class="uppercase font-cinzel font-extrabold tracking-wide text-white sm:text-3xl text-2xl">
-            REGISTER FOR ONE DAY CONFERENC 2027
+            REGISTER FOR ONE DAY CONFERENCE 2027
           </h3>
           <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto">
             Sign up below to save your spot for the One Day Conference or reach out to the Talmeedo team.
           </p>
         </div>
 
-        <form action="https://formsubmit.co/talmeedo@neamericandiocese.org" method="POST" class="space-y-5">
+        <form id="registration-form" action="https://formsubmit.co/talmeedo@neamericandiocese.org" method="POST" class="space-y-5">
           <input type="hidden" name="_subject" value="Talmeedo One Day Conference (Feb 6, 2027 - Staten Island)" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
+          <!-- Spam trap: people never see or fill this -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" />
 
-          <!-- NAME & EMAIL -->
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="name" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Your Name <span class="text-gold-400">*</span></label>
-              <input id="name" name="name" type="text" placeholder="John Doe" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+              <label for="email" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Email <span class="text-gold-400">*</span></label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" required autocomplete="email" class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
             </div>
             <div>
-              <label for="email" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Email Address <span class="text-gold-400">*</span></label>
-              <input id="email" name="email" type="email" placeholder="john@example.com" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+              <label for="name" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Name <span class="text-gold-400">*</span></label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required autocomplete="name" class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+            </div>
+            <div>
+              <label for="age" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Age <span class="text-gold-400">*</span></label>
+              <input id="age" name="age" type="number" placeholder="25" required min="1" max="120" class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+            </div>
+            <div>
+              <label for="phone" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Phone Number <span class="text-gold-400">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="(555) 555-5555" required autocomplete="tel" class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
             </div>
           </div>
 
-          <!-- PARISH / ORGANIZATION -->
           <div>
-            <label for="parish" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Parish / Organization <span class="text-gold-400">*</span></label>
-            <input id="parish" name="parish" type="text" placeholder="St. Mary's Orthodox Church" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
+            <label for="parish" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Parish Name (ex. St. Gregorios, Queens) <span class="text-gold-400">*</span></label>
+            <input id="parish" name="parish" type="text" required class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full" />
           </div>
 
-          <!-- AGE RANGE RADIO GROUP -->
           <fieldset class="space-y-2 border border-sanctuary-700 bg-sanctuary-950/70 p-4 rounded-xl">
-            <legend class="uppercase text-xs font-cinzel font-bold text-slate-300 tracking-wider px-1.5">Age Range <span class="text-gold-400">*</span></legend>
-            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3 pt-1">
+            <legend class="uppercase text-xs font-cinzel font-bold text-slate-300 tracking-wider px-1.5">Age Group <span class="text-gold-400">*</span></legend>
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-1">
               <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
-                <input type="radio" name="age_range" value="High school / College" required class="h-4 w-4 accent-amber-500 bg-sanctuary-900 border-sanctuary-700 focus:ring-gold-500" />
-                <span class="text-sm font-medium text-slate-200">High school / College</span>
+                <input type="radio" name="age_group" value="Upper High School" required class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">Upper High School</span>
               </label>
-
               <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
-                <input type="radio" name="age_range" value="Post college to 30" required class="h-4 w-4 accent-amber-500 bg-sanctuary-900 border-sanctuary-700 focus:ring-gold-500" />
-                <span class="text-sm font-medium text-slate-200">Post college to 30</span>
+                <input type="radio" name="age_group" value="College and Postgrad" required class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">College and Postgrad</span>
               </label>
-
               <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
-                <input type="radio" name="age_range" value="31+" required class="h-4 w-4 accent-amber-500 bg-sanctuary-900 border-sanctuary-700 focus:ring-gold-500" />
-                <span class="text-sm font-medium text-slate-200">31+</span>
+                <input type="radio" name="age_group" value="Working - Single" required class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">Working - Single</span>
+              </label>
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="radio" name="age_group" value="Working - Married" required class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">Working - Married</span>
               </label>
             </div>
           </fieldset>
 
-          <!-- MESSAGE (OPTIONAL) -->
+          <fieldset class="space-y-2 border border-sanctuary-700 bg-sanctuary-950/70 p-4 rounded-xl">
+            <legend class="uppercase text-xs font-cinzel font-bold text-slate-300 tracking-wider px-1.5">Do you have any allergies or dietary restrictions? If yes, please specify. <span class="text-gold-400">*</span></legend>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="radio" name="allergies" value="No" required class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">No</span>
+              </label>
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="radio" name="allergies" value="Other" required class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">Other:</span>
+              </label>
+              <input id="allergies_other" name="allergies_other" type="text" aria-label="Allergies or dietary restrictions" placeholder="Please specify" disabled class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full disabled:opacity-40" />
+            </div>
+          </fieldset>
+
           <div>
-            <label for="message" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Message (Optional)</label>
-            <textarea id="message" name="message" rows="4" placeholder="Registering for the Feb 6th One Day Conference at St. Mary's Orthodox Church, Staten Island..." class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full"></textarea>
+            <label for="question" class="uppercase text-xs font-cinzel font-bold block mb-1.5 text-slate-300 tracking-wider">Are there any questions you would like to ask the speaker?</label>
+            <textarea id="question" name="question" rows="4" class="border border-sanctuary-700 bg-sanctuary-950 transition focus:border-gold-500 focus:outline-none placeholder-slate-600 px-4 py-3 rounded-xl text-sm text-white w-full"></textarea>
           </div>
 
-          <button type="submit" class="uppercase font-cinzel font-extrabold transition cursor-pointer shadow-xl text-sanctuary-950 transform bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 glow-gold hover:-translate-y-0.5 hover:brightness-110 px-6 rounded-xl text-sm tracking-widest py-3.5 w-full">
-            SEND MESSAGE
+          <fieldset class="space-y-2 border border-sanctuary-700 bg-sanctuary-950/70 p-4 rounded-xl">
+            <legend class="uppercase text-xs font-cinzel font-bold text-slate-300 tracking-wider px-1.5">I acknowledge that a $15 registration fee will be collected upon arrival to the event.</legend>
+            <div class="pt-1">
+              <label class="flex items-center gap-3 border border-sanctuary-700 bg-sanctuary-950 p-3 rounded-xl cursor-pointer transition hover:border-gold-500/50 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/15">
+                <input type="checkbox" name="fee_ack" value="$15" class="h-4 w-4 accent-amber-500" />
+                <span class="text-sm font-medium text-slate-200">$15</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p id="form-status" role="status" class="hidden text-center text-sm font-bold"></p>
+
+          <button type="submit" class="uppercase font-cinzel font-extrabold transition cursor-pointer shadow-xl text-sanctuary-950 transform bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 glow-gold hover:-translate-y-0.5 hover:brightness-110 px-6 rounded-xl text-sm tracking-widest py-3.5 w-full disabled:opacity-50 disabled:cursor-wait">
+            REGISTER
           </button>
         </form>
       </div>
@@ -711,6 +746,49 @@ document.getElementById('currentYear').textContent = new Date().getFullYear();
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Registration form
+    // Paste the Apps Script web app URL (ends in /exec) here to record submissions in the Google Sheet.
+    // While it is empty, the form emails submissions through FormSubmit.
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPWdERG3OFQ5fVsAQiPYjSvUpNw9nB-D3Th1tRaz-6tqxvSDhDu-9ZpsnFzv0_BhPd/exec';
+
+    const regForm = document.getElementById('registration-form');
+    const otherInput = document.getElementById('allergies_other');
+
+    function syncAllergies() {
+      const isOther = regForm.elements.allergies.value === 'Other';
+      otherInput.disabled = !isOther;
+      otherInput.required = isOther;
+    }
+    regForm.addEventListener('change', syncAllergies);
+    syncAllergies();
+
+    regForm.addEventListener('submit', async (e) => {
+      if (!SHEET_ENDPOINT) return;
+      e.preventDefault();
+
+      const button = regForm.querySelector('button[type="submit"]');
+      const status = document.getElementById('form-status');
+      const body = new URLSearchParams(new FormData(regForm));
+      button.disabled = true;
+      status.className = 'text-center text-sm font-bold text-slate-300';
+      status.textContent = 'Submitting...';
+
+      try {
+        const response = await fetch(SHEET_ENDPOINT, { method: 'POST', body });
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.error);
+        regForm.reset();
+        syncAllergies();
+        status.className = 'text-center text-sm font-bold text-gold-400';
+        status.textContent = 'Thank you! Your registration has been received.';
+      } catch (error) {
+        status.className = 'text-center text-sm font-bold text-red-400';
+        status.textContent = 'Sorry, something went wrong. Please try again, or contact us if it keeps happening.';
+      } finally {
+        button.disabled = false;
+      }
+    });
   </script>
   <script src="//www.instagram.com/embed.js" async></script>
   <!-- Cloudflare Web Analytics -->
